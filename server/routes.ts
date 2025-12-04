@@ -24,11 +24,14 @@ export async function registerRoutes(
       // Get Resend client
       const { client, fromEmail } = await getUncachableResendClient();
       
-      console.log("Sending email from:", fromEmail, "to: arshadali.adams@gmail.com");
+      // Use Resend's sandbox email for testing (works without domain verification)
+      // For production, verify your domain at https://resend.com/domains
+      const senderEmail = 'onboarding@resend.dev';
+      console.log("Sending email from:", senderEmail, "to: arshadali.adams@gmail.com");
       
       // Send email to the owner
       const result = await client.emails.send({
-        from: fromEmail,
+        from: senderEmail,
         to: 'arshadali.adams@gmail.com',
         subject: `New Contact Form Submission from ${data.name}`,
         html: `
