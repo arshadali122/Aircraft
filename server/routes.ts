@@ -1,16 +1,55 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { z } from "zod";
+import { getUncachableResendClient } from "./resend";
+
+const contactFormSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  company: z.string().optional(),
+  message: z.string().min(10),
+});
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
-
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  
+  // Contact form submission endpoint
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const data = contactFormSchema.parse(req.body);
+      
+      // Get Resend client
+      const { client, fromEmail } = await getUncachableResendClient();
+      
+      // Send email to the owner
+      await client.emails.send({
+        from: fromEmail,
+        to: 'arshadali.adams@gmail.com',
+        subject: `New Contact Form Submission from ${data.name}`,
+        html: `
+          <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${data.name}</p>
+          <p><strong>Email:</strong> ${data.email}</p>
+          ${data.company ? `<p><strong>Company:</strong> ${data.company}</p>` : ''}
+          <p><strong>Message:</strong></p>
+          <p>${data.message.replace(/\n/g, '<br>')}</p>
+          <hr>
+          <p><small>Sent from AeroPrime Solutions contact form</small></p>
+        `,
+      });
+      
+      res.json({ success: true, message: "Email sent successfully" });
+    } catch (error) {
+      console.error("Error sending email:", error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Failed to send email. Please try again." 
+      });
+    }
+  });
 
   return httpServer;
 }

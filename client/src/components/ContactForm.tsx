@@ -6,6 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -16,6 +18,8 @@ const formSchema = z.object({
 
 export default function ContactForm() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -26,13 +30,43 @@ export default function ContactForm() {
     },
   });
 
+  const sendEmailMutation = useMutation({
+    mutationFn: async (values: z.infer<typeof formSchema>) => {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send email");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Inquiry Sent",
+        description: "We have received your message and will contact you shortly.",
+      });
+      form.reset();
+      setIsSubmitting(false);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to send your message. Please try again or email us directly.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+    },
+  });
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Inquiry Sent",
-      description: "We have received your message and will contact you shortly.",
-    });
-    form.reset();
+    setIsSubmitting(true);
+    sendEmailMutation.mutate(values);
   }
 
   return (
@@ -52,7 +86,13 @@ export default function ContactForm() {
                 <FormItem>
                   <FormLabel>Full Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} className="rounded-none bg-muted/50 border-transparent focus:border-primary transition-all" />
+                    <Input 
+                      placeholder="John Doe" 
+                      {...field} 
+                      className="rounded-none bg-muted/50 border-transparent focus:border-primary transition-all" 
+                      disabled={isSubmitting}
+                      data-testid="input-name"
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -65,7 +105,13 @@ export default function ContactForm() {
                 <FormItem>
                   <FormLabel>Email Address</FormLabel>
                   <FormControl>
-                    <Input placeholder="john@company.com" {...field} className="rounded-none bg-muted/50 border-transparent focus:border-primary transition-all" />
+                    <Input 
+                      placeholder="john@company.com" 
+                      {...field} 
+                      className="rounded-none bg-muted/50 border-transparent focus:border-primary transition-all" 
+                      disabled={isSubmitting}
+                      data-testid="input-email"
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -80,7 +126,13 @@ export default function ContactForm() {
               <FormItem>
                 <FormLabel>Company (Optional)</FormLabel>
                 <FormControl>
-                  <Input placeholder="Aviation Corp" {...field} className="rounded-none bg-muted/50 border-transparent focus:border-primary transition-all" />
+                  <Input 
+                    placeholder="Aviation Corp" 
+                    {...field} 
+                    className="rounded-none bg-muted/50 border-transparent focus:border-primary transition-all" 
+                    disabled={isSubmitting}
+                    data-testid="input-company"
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -98,6 +150,8 @@ export default function ContactForm() {
                     placeholder="Tell us about your requirements..." 
                     className="min-h-[120px] rounded-none bg-muted/50 border-transparent focus:border-primary transition-all resize-none" 
                     {...field} 
+                    disabled={isSubmitting}
+                    data-testid="input-message"
                   />
                 </FormControl>
                 <FormMessage />
@@ -105,8 +159,14 @@ export default function ContactForm() {
             )}
           />
           
-          <Button type="submit" size="lg" className="w-full rounded-none font-bold uppercase tracking-wider">
-            Send Inquiry
+          <Button 
+            type="submit" 
+            size="lg" 
+            className="w-full rounded-none font-bold uppercase tracking-wider"
+            disabled={isSubmitting}
+            data-testid="button-submit"
+          >
+            {isSubmitting ? "Sending..." : "Send Inquiry"}
           </Button>
         </form>
       </Form>
