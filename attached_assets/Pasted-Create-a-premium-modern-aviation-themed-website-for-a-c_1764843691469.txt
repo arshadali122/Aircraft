@@ -1,0 +1,119 @@
+Create a premium, modern, aviation-themed website for a company that provides complete end-to-end aviation solutions. The website should look global, trustworthy, and corporate, with a clean user interface, smooth animations, and professional blue-white-grey color tones inspired by aviation and engineering."
+
+The website must clearly showcase the following services:
+
+Aircraft & Aircraft Components Supply (all types of aircraft)
+
+Aircraft Engines Supply & Support (all types, including commercial, business, cargo, and military)
+
+Setting Up Part-145 Maintenance Organisations
+
+Setting Up Part-147 Training Academies
+
+Airline Setup Services (end-to-end regulatory support + AOC guidance)
+
+MRO Setup & Business Development
+
+Aviation Manpower Support & Recruitment
+
+Aviation Consultancy Services
+
+Setting Up Line Stations
+
+Structure the website with these sections:
+
+Hero Section:
+
+Full-screen aircraft background
+
+Strong headline: “Complete Aviation Solutions — From Aircraft to Operations.”
+
+Sub-headline: “Your trusted partner for aircraft supply, MRO setup, training, manpower, and aviation consulting.”
+
+CTA buttons: “Explore Services” and “Contact Us”
+
+About Us:
+
+Who we are, experience, global network
+
+Why choose us
+
+Our Services (detailed cards):
+
+Aircraft supply
+
+Engines
+
+145 setup
+
+147 setup
+
+Airline setup
+
+MRO operation setup
+
+Business development
+
+Manpower
+
+Consultancy
+
+Line station setup
+
+Process / Workflow:
+
+Simple step-by-step: Consult → Plan → Execute → Support
+
+Industries We Serve:
+
+Airlines
+
+MROs
+
+Training academies
+
+Charter companies
+
+Defense
+
+Global Reach Map
+
+Locations where support is available
+
+Testimonials & Partners (optional)
+
+Contact Section:
+
+Inquiry form
+
+Email / Phone / Office
+
+Quick call-to-action
+
+Tone & Style Requirements:
+
+Modern, corporate, and aviation-centric
+
+Minimalistic layout with strong visual hierarchy
+
+Use aircraft imagery, engineering visuals, hangars, engines
+
+Smooth scroll and soft animations
+
+Professional icons and clean fonts
+
+UX should be premium, like Airbus / Rolls Royce / Lufthansa Technik
+
+Output:
+
+Complete website copy
+
+Section headings
+
+Taglines
+
+Clean UI suggestions
+
+Professional descriptive content
+
+SEO-friendly and aviation-industry tone
