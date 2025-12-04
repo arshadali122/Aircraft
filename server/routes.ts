@@ -24,8 +24,10 @@ export async function registerRoutes(
       // Get Resend client
       const { client, fromEmail } = await getUncachableResendClient();
       
+      console.log("Sending email from:", fromEmail, "to: arshadali.adams@gmail.com");
+      
       // Send email to the owner
-      await client.emails.send({
+      const result = await client.emails.send({
         from: fromEmail,
         to: 'arshadali.adams@gmail.com',
         subject: `New Contact Form Submission from ${data.name}`,
@@ -41,12 +43,22 @@ export async function registerRoutes(
         `,
       });
       
-      res.json({ success: true, message: "Email sent successfully" });
-    } catch (error) {
+      console.log("Resend API response:", JSON.stringify(result));
+      
+      if (result.error) {
+        console.error("Resend error:", result.error);
+        return res.status(400).json({ 
+          success: false, 
+          message: result.error.message || "Email service error" 
+        });
+      }
+      
+      res.json({ success: true, message: "Email sent successfully", id: result.data?.id });
+    } catch (error: any) {
       console.error("Error sending email:", error);
       res.status(500).json({ 
         success: false, 
-        message: "Failed to send email. Please try again." 
+        message: error.message || "Failed to send email. Please try again." 
       });
     }
   });
